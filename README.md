@@ -1,166 +1,158 @@
-# SISTEMA INVENTARIO
+# 📦 Sistema de Inventario en Python
+
+Este proyecto es un sistema básico de inventario desarrollado en Python. Permite registrar productos, visualizar el inventario y calcular estadísticas de forma sencilla desde la terminal.
 
 ---
 
-# 1. Descripción General
+## 🚀 Características
 
-El **Sistema de Inventario** es un programa sencillo desarrollado en **Python** que permite registrar información básica de un producto.
-
-El programa solicita al usuario:
-
-* Nombre del producto
-* Cantidad del producto
-* Precio del producto
-
-Después de ingresar estos datos, el sistema realiza automáticamente el **cálculo del costo total del inventario**.
-
-El programa también incluye **validaciones** para evitar errores cuando el usuario ingresa datos incorrectos.
+* ✅ Agregar productos al inventario
+* ✅ Validación de datos (evita errores de entrada)
+* ✅ Mostrar lista de productos
+* ✅ Calcular estadísticas del inventario
+* ✅ Menú interactivo en consola
 
 ---
 
-# 2. ¿Qué hace el programa?
+## 🛠️ Tecnologías utilizadas
 
-El programa realiza las siguientes acciones:
-
-1. Muestra un mensaje de bienvenida.
-2. Solicita el **nombre del producto**.
-3. Solicita la **cantidad del producto**.
-4. Verifica que la cantidad sea un **número válido mayor que 0**.
-5. Solicita el **precio del producto**.
-6. Verifica que el precio sea un **número válido mayor que 0**.
-7. Calcula el **costo total del inventario**.
-8. Muestra el resultado final en pantalla.
+* Python 3
+* Programación estructurada
+* Manejo de errores con `try` / `except`
 
 ---
 
-# 3. Requisitos
+## 📋 Estructura del programa
 
-Para ejecutar el programa necesitas tener instalado:
+El sistema está organizado en funciones:
 
-* **Python 3.9 o superior**
-
-* **Visual Studio Code** (para abrir el proyecto más fácilmente)
-
----
-
-# 4. Instalación
-
-(Usando Git)
-
-Si tienes Git instalado puedes ejecutar el siguiente comando:
-
-```
-git clone https://github.com/ivasquez-cmd/inventario-ms1.git
-```
-
-Esto descargará el proyecto en tu computadora.
+* `pedir_texto()` → Valida que el usuario ingrese texto no vacío
+* `agregar_producto()` → Permite registrar productos
+* `mostrar_inventario()` → Muestra todos los productos
+* `calcular_estadisticas()` → Calcula métricas del inventario
+* `mostrar_menu()` → Muestra el menú principal
+* `ejecutar_sistema()` → Controla el flujo del programa
 
 ---
 
-# 5. Ejecutar el programa
+## ⚙️ Validaciones implementadas
 
-1. Abrir la carpeta del proyecto.
-2. Abrir una terminal dentro de esa carpeta.
-3. Ejecutar el siguiente comando:
+El sistema incluye validaciones para evitar errores comunes:
 
-```
-python INVENTARIO.py
-```
+* ❌ No permite campos vacíos
+* ❌ No permite letras en precio o cantidad
+* ❌ No permite números negativos
 
-El programa comenzará a ejecutarse en la terminal.
+Ejemplo de validación:
 
----
-
-# 6. Ejemplo de uso del programa
-
-Cuando ejecutes el programa verás algo similar a esto:
-
-```
-Registro de inventario
-
-Sistema de Registro de Inventario
-Ingrese el nombre del producto: Laptop
-Ingrese la cantidad: 3
-Ingrese el precio: 500
-```
-
-Luego el sistema mostrará el inventario registrado:
-
-```
-Inventario Registrado
----------------------
-Producto: Laptop | Precio: 500 | Cantidad: 3 | Total: 1500
+```python
+while True:
+    try:
+        precio = float(input("Precio: "))
+        if precio < 0:
+            print("El precio no puede ser negativo.")
+        else:
+            break
+    except ValueError:
+        print("Error: Debes ingresar un número válido.")
 ```
 
 ---
 
-# 7. Validación de errores
+## 📊 Funcionalidades
 
-El programa incluye validaciones para evitar errores.
+### 1. Agregar producto
 
-### Si el usuario ingresa texto en lugar de números
+Permite ingresar:
 
-Ejemplo:
+* Nombre
+* Precio
+* Cantidad
 
-```
-Ingrese la cantidad: diez
-```
+---
 
-El sistema mostrará:
+### 2. Mostrar inventario
 
-```
-Error: debe ingresar un número válido.
+Lista todos los productos con:
+
+* Nombre
+* Precio (formato decimal)
+* Cantidad
+
+---
+
+### 3. Calcular estadísticas
+
+Muestra:
+
+* 💰 Valor total del inventario
+* 📦 Total de unidades
+* 🧾 Número de productos distintos
+
+---
+
+## ▶️ Cómo ejecutar el programa
+
+1. Asegúrate de tener Python instalado
+2. Guarda el archivo como `inventario.py`
+3. Ejecuta en la terminal:
+
+```bash
+python inventario.py
 ```
 
 ---
 
-### Si el usuario ingresa números menores o iguales a 0
-
-Ejemplo:
+## 📌 Ejemplo de uso
 
 ```
-Ingrese la cantidad: 0
-```
-
-El sistema mostrará:
-
-```
-Error: la cantidad debe ser mayor que 0. Intente nuevamente.
+=== MENÚ DE INVENTARIO ===
+1. Agregar producto
+2. Mostrar inventario
+3. Calcular estadísticas
+4. Salir
 ```
 
 ---
 
-# 8. Estructura del proyecto
-
-El proyecto contiene los siguientes archivos principales:
+## 📁 Estructura del proyecto
 
 ```
-inventario.py
-README.md
+inventario/
+│
+├── inventario.py
+└── README.md
 ```
-
-**inventario.py**
-
-Contiene todo el código del programa que permite registrar el inventario.
-
-**README.md**
-
-Archivo de documentación que explica cómo instalar y usar el programa.
 
 ---
 
-# 9. Autor
+## 🧠 Aprendizajes
 
-Proyecto desarrollado por:
+Este proyecto aplica conceptos clave como:
 
-**Isaac Vasquez**
-Estudiante de programación
+* Uso de funciones
+* Ciclos `while`
+* Condicionales `if/elif/else`
+* Manejo de errores
+* Estructuras de datos (listas y diccionarios)
 
-Correo : id.vasquez999@gmail.com
+---
 
-## Diagrama de Flujo
+## 🔮 Mejoras futuras
 
-El siguiente diagrama muestra la lógica del programa:
+* Guardar inventario en archivo (JSON o TXT)
+* Editar o eliminar productos
+* Interfaz gráfica
+* Validación del menú con números
 
-![alt text](image.png)
+---
 
+## 👨‍💻 Autor
+
+Proyecto desarrollado por **Isaac Vasquez**
+
+---
+
+## 📄 Licencia
+
+Este proyecto es de uso educativo.
