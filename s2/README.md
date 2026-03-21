@@ -147,12 +147,8 @@ Este proyecto aplica conceptos clave como:
 
 ---
 
-## 👨‍💻 Autor
+##  Autor
 
 Proyecto desarrollado por **Isaac Vasquez**
 
 ---
-
-## 📄 Licencia
-
-Este proyecto es de uso educativo.
