@@ -50,7 +50,7 @@ Para ejecutar el programa necesitas tener instalado:
 Si tienes Git instalado puedes ejecutar el siguiente comando:
 
 ```
-git clone https://github.com/ivasquez-cmd/inventario-ms1.git
+git clone https://github.com/ivasquez-cmd/inventario.git
 ```
 
 Esto descargará el proyecto en tu computadora.
